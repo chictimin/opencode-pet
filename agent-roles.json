@@ -1,0 +1,41 @@
+{
+  "_comment": "OMO 에이전트 → 역할 → 캐릭터 매핑. 캐릭터는 에이전트 이름이 아니라 '역할'에 배정된다. 새 에이전트가 떠도 여기 한 줄만 추가하면 됨.",
+
+  "_roles": "planner|consultant|reviewer|orchestrator|lead|executor|builder|architect|explorer|researcher|designer",
+
+  "roleToChar": {
+    "planner": "prometheus",
+    "consultant": "metis",
+    "reviewer": "momus",
+    "orchestrator": "atlas",
+    "lead": "sisyphus",
+    "executor": "junior",
+    "builder": "build",
+    "architect": "oracle",
+    "explorer": "explore",
+    "researcher": "librarian",
+    "designer": "designer"
+  },
+
+  "_agentToRole": "에이전트명(소문자)을 부분일치로 매칭. 더 구체적인 키(긴 키)가 우선.",
+  "agentToRole": {
+    "prometheus": "planner",
+    "metis": "consultant",
+    "momus": "reviewer",
+    "atlas": "orchestrator",
+    "sisyphus-junior": "executor",
+    "sisyphus": "lead",
+    "junior": "executor",
+    "hephaestus": "builder",
+    "build": "builder",
+    "oracle": "architect",
+    "explore": "explorer",
+    "librarian": "researcher",
+    "visual-engineering": "designer",
+    "frontend": "designer",
+    "multimodal-looker": "researcher",
+    "background-task": "executor"
+  },
+
+  "fallbackRole": "executor"
+}

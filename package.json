@@ -1,0 +1,20 @@
+{
+  "name": "opencode-desktop-pet",
+  "version": "0.1.0-alpha",
+  "description": "OpenCode 세션 워커를 픽셀 아트 데스크탑 펫으로 시각화하는 Electron 앱 (POC)",
+  "main": "electron/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "watch": "node tools/watch-source.js",
+    "gen-assets": "python3 tools/gen_sprites.py"
+  },
+  "author": "captain",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^43.1.1"
+  },
+  "dependencies": {
+    "pixi.js": "^8.2.6"
+  }
+}

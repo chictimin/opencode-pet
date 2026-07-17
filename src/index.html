@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' data: blob:;" />
+  <title>OpenCode Office</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="titlebar">
+      <span class="title">🕯 OpenCode Cozy Room</span>
+      <label class="demo"><input type="checkbox" id="demoToggle" /> demo</label>
+      <span class="spacer"></span>
+      <button id="pinBtn" title="always on top" class="tb">📌</button>
+      <button id="minBtn" title="minimize" class="tb">—</button>
+      <button id="closeBtn" title="close" class="tb">×</button>
+    </div>
+    <div id="stage"></div>
+    <div id="log"></div>
+  </div>
+  <script type="module" src="./renderer.js"></script>
+</body>
+</html>

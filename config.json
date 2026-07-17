@@ -1,0 +1,51 @@
+{
+  "_comment": "무엇을 감시할지(watch) + 어떻게 읽을지(source) 설정.",
+
+  "_watch": "mode=auto: 전역 저장소에서 프로젝트 무관 자동 감지 / mode=project: 특정 프로젝트만 / mode=manual: 아래 source 를 그대로 사용(http/command 등 타 플랫폼).",
+  "watch": {
+    "mode": "auto",
+
+    "//auto": "전역 opencode.db 를 읽어 모든 프로젝트 세션을 집계(프로젝트 무관 감지). 비우면 ~/.local/share/opencode/opencode.db 자동 탐지.",
+    "globalStore": "",
+
+    "//project": "이 프로젝트(directory)에 속한 세션만 감시. 비우면 실행 cwd.",
+    "projectDir": "",
+
+    "//activeWindowMs": "이 시간 안에 활동 → working, 지나면 idle(방엔 남음).",
+    "activeWindowMs": 20000,
+
+    "//exitWindowMs": "마지막 활동 후 이 시간 넘게 무활동 → 방에서 퇴장(목록 제거). 리드 제외.",
+    "exitWindowMs": 60000,
+
+    "//alwaysShowLead": "true 면 리드(ultraworker) 1명은 유휴여도 항상 상주. init 화면 = 리드만.",
+    "alwaysShowLead": true
+  },
+
+  "pollIntervalMs": 1500,
+
+  "_source": "watch.mode=manual 일 때만 사용. 다른 플랫폼(http/command/json-file/log-tail) 연결용.",
+  "_types": "opencode-json | json-file | http | command | log-tail",
+  "source": {
+    "type": "opencode-json",
+    "dir": "",
+    "path": "",
+    "url": "",
+    "headers": {},
+    "command": "",
+    "cwd": "",
+    "pattern": ""
+  },
+
+  "_stateMap": "플랫폼 고유 상태 → 표준 상태(working/executing/researching/idle/waiting/error) 매핑.",
+  "stateMap": {
+    "running": "working",
+    "in_progress": "working",
+    "queued": "waiting",
+    "pending": "waiting",
+    "success": "idle",
+    "completed": "idle",
+    "done": "idle",
+    "failure": "error",
+    "failed": "error"
+  }
+}
